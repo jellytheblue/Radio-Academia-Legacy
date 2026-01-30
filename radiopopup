@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Radio Paradise</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background-color: #111;
+            color: #fff;
+            padding: 20px;
+        }
+        h2 {
+            margin-bottom: 15px;
+        }
+        button {
+            font-size: 20px;
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #playBtn { background-color: #4CAF50; color: #fff; }
+        #pauseBtn { background-color: #f44336; color: #fff; }
+        input[type="range"] {
+            width: 200px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>🎶 Radio Paradise</h2>
+
+    <!-- Reproductor de radio -->
+    <audio id="radio" src="https://stream.radioparadise.com/mp3-128"></audio>
+    <br>
+
+    <!-- Botones -->
+    <button id="playBtn">▶️ Play</button>
+    <button id="pauseBtn">⏸️ Pause</button>
+    <br>
+    Volumen: <input type="range" min="0" max="1" step="0.05" value="0.5" id="volSlider">
+
+    <script>
+        const radio = document.getElementById('radio');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const volSlider = document.getElementById('volSlider');
+
+        // Botones
+        playBtn.addEventListener('click', () => radio.play());
+        pauseBtn.addEventListener('click', () => radio.pause());
+        volSlider.addEventListener('input', () => radio.volume = volSlider.value);
+
+        // Ajuste de volumen inicial
+        window.onload = () => {
+            radio.volume = volSlider.value;
+        }
+    </script>
+</body>
+</html>
